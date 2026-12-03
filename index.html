@@ -98,6 +98,16 @@ nav a.l[aria-current=page]{background:var(--paper);color:var(--ink);transform:sk
 .move p{margin:0;font:clamp(22px,3vw,30px)/1.15 var(--d)}
 .move small{display:block;margin-top:6px;color:var(--grey);font:14px/1.4 var(--b)}
 
+.now{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.nowc{position:relative;border:4px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-height:120px}
+.nowc>b{font:22px/1.1 var(--d);font-weight:400}
+.nowc ul{list-style:none;margin:0;padding:0}
+.nowc li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #333;font-weight:700}
+.nowc li em{font:15px/1.3 var(--d);font-style:normal;text-align:right}
+.go2>span{color:var(--grey);font-weight:700;padding-right:36px}
+.go2 i{position:absolute;right:16px;bottom:12px;font:34px/1 var(--d);font-style:normal}
+.go2:hover{background:var(--paper);color:var(--ink)}.go2:hover>span{color:#555}
+@media(max-width:860px){.now{grid-template-columns:1fr}}
 /* games */
 .game{display:flex;flex-direction:column}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -317,6 +327,17 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
      </div>
     </div>
    </div>
+  </div>
+  <div class="now">
+   <div class="nowc">
+    <b><span class="en">Now playing</span><span class="zh">正在玩</span></b>
+    <ul>
+     <li><span><span class="en">Honor of Kings</span><span class="zh">王者荣耀</span></span><em>S16</em></li>
+     <li><span><span class="en">Sky</span><span class="zh">光遇</span></span><em><span class="en">Season of Pearl</span><span class="zh">珍珠季</span></em></li>
+    </ul>
+   </div>
+   <a class="nowc go2" href="#games"><b><span class="en">Add me in game</span><span class="zh">游戏里加我</span></b><span><span class="en">Honor of Kings, Sky, Eggy Party</span><span class="zh">王者荣耀、光遇、蛋仔派对</span></span><i aria-hidden="true">›</i></a>
+   <a class="nowc go2" href="#social"><b><span class="en">Say hi</span><span class="zh">打个招呼</span></b><span>Instagram, Discord, WeChat, Line</span><i aria-hidden="true">›</i></a>
   </div>
  </section>
 
