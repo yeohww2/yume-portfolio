@@ -52,7 +52,7 @@ nav a.l:hover{color:var(--paper)}
 
 /* pages */
 .view{display:none}.view.on{display:block;animation:wipe .45s cubic-bezier(.3,.9,.2,1) both}.splash.view.on{display:grid}
-@keyframes wipe{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+@keyframes wipe{from{clip-path:polygon(-50vw -50vh,-50vw -50vh,-50vw 150vh,-50vw 150vh)}to{clip-path:polygon(-50vw -50vh,200vw -50vh,200vw 150vh,-50vw 150vh)}}
 nav a.l[aria-current=page]{background:var(--paper);color:var(--ink);transform:skew(-14deg)}
 .page:not(:has(.view.on)){display:none}
 .next{display:flex;justify-content:flex-end;margin-top:22px}
@@ -92,22 +92,24 @@ nav a.l[aria-current=page]{background:var(--paper);color:var(--ink);transform:sk
 .bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),var(--ink) calc(10% - 3px) 10%)}
 .st em{font:16px/1 var(--d);font-style:normal;text-align:right}
 .st.txt strong{grid-column:2/4;font:18px/1.2 var(--d);font-weight:400}
-.aimg{flex:1;min-height:0;width:100%;object-fit:cover;object-position:62% 40%;display:block}
+.aimg{flex:1;min-height:0;width:100%;object-fit:cover;object-position:60% 45%;display:block}
 .st.max em{background:var(--paper);color:var(--ink);padding:4px 2px;text-align:center;transform:rotate(-6deg)}
 .move{border:3px dashed var(--line);padding:14px 16px}
 .move p{margin:0;font:clamp(22px,3vw,30px)/1.15 var(--d)}
 .move small{display:block;margin-top:6px;color:var(--grey);font:14px/1.4 var(--b)}
 
-.now{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
-.nowc{position:relative;border:4px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-height:120px}
-.nowc>b{font:22px/1.1 var(--d);font-weight:400}
-.nowc ul{list-style:none;margin:0;padding:0}
-.nowc li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #333;font-weight:700}
-.nowc li em{font:15px/1.3 var(--d);font-style:normal;text-align:right}
-.go2>span{color:var(--grey);font-weight:700;padding-right:36px}
-.go2 i{position:absolute;right:16px;bottom:12px;font:34px/1 var(--d);font-style:normal}
-.go2:hover{background:var(--paper);color:var(--ink)}.go2:hover>span{color:#555}
-@media(max-width:860px){.now{grid-template-columns:1fr}}
+#about.on{display:flex;flex-direction:column;min-height:calc(100svh - 64px - 2*clamp(28px,4vw,56px))}
+.deco{position:relative;flex:1;min-height:170px;width:100vw;margin:18px 0 calc(-1*clamp(28px,4vw,56px)) calc(50% - 50vw);overflow:hidden;display:flex;align-items:center}
+.deco .ht{position:absolute;inset:0;background-image:radial-gradient(circle,var(--paper) 1.3px,transparent 1.9px);background-size:9px 9px;
+ -webkit-mask:linear-gradient(transparent,#000 85%);mask:linear-gradient(transparent,#000 85%);opacity:.35}
+.mq{position:relative;width:100%;overflow:hidden;border-block:3px solid var(--line);background:var(--ink);padding:10px 0;transform:rotate(-2.5deg) scale(1.03)}
+.mqt{display:flex;width:max-content;gap:26px;animation:mq 38s linear infinite}
+.mqt span{font:clamp(30px,4.6vw,58px)/1 var(--d);color:transparent;-webkit-text-stroke:1.6px var(--paper);white-space:nowrap}
+.mqt span:nth-of-type(2n){color:var(--paper);-webkit-text-stroke:0}
+.mqt i{font:clamp(20px,3vw,34px)/1 var(--d);font-style:normal;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hearts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:700px){.deco{margin-bottom:-22px}}
 /* games */
 .game{display:flex;flex-direction:column}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -305,7 +307,7 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
   <div class="grid">
    <div class="p prof">
     <div class="card">
-     <img class="aimg" src="images/about.jpg" alt="Yume's Sky character with cat ears and round glasses">
+     <img class="aimg" src="images/about.jpg" alt="Yume's Sky character with antlers and a blue bow at sunset">
      <div class="plate">
       <div class="nm">YUME <small>西西</small></div>
      </div>
@@ -328,16 +330,16 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
     </div>
    </div>
   </div>
-  <div class="now">
-   <div class="nowc">
-    <b><span class="en">Now playing</span><span class="zh">正在玩</span></b>
-    <ul>
-     <li><span><span class="en">Honor of Kings</span><span class="zh">王者荣耀</span></span><em>S16</em></li>
-     <li><span><span class="en">Sky</span><span class="zh">光遇</span></span><em><span class="en">Season of Pearl</span><span class="zh">珍珠季</span></em></li>
-    </ul>
-   </div>
-   <a class="nowc go2" href="#games"><b><span class="en">Add me in game</span><span class="zh">游戏里加我</span></b><span><span class="en">Honor of Kings, Sky, Eggy Party</span><span class="zh">王者荣耀、光遇、蛋仔派对</span></span><i aria-hidden="true">›</i></a>
-   <a class="nowc go2" href="#social"><b><span class="en">Say hi</span><span class="zh">打个招呼</span></b><span>Instagram, Discord, WeChat, Line</span><i aria-hidden="true">›</i></a>
+  <div class="deco" aria-hidden="true">
+   <div class="ht"></div>
+   <div class="mq"><div class="mqt"><span>西西</span><i>✦</i><span>YUME</span><i>✦</i><span>西西</span><i>✦</i><span>YUME</span><i>✦</i><span>西西</span><i>✦</i><span>YUME</span><i>✦</i><span>西西</span><i>✦</i><span>YUME</span><i>✦</i><span>西西</span><i>✦</i><span>YUME</span><i>✦</i><span>西西</span><i>✦</i><span>YUME</span><i>✦</i><span>西西</span><i>✦</i><span>YUME</span><i>✦</i><span>西西</span><i>✦</i><span>YUME</span><i>✦</i></div></div>
+   <svg class="hearts" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f4f4f1" stroke-width="3">
+    <path d="M90 40 c-10 -12 -26 -2 -16 12 l16 14 16 -14 c10 -14 -6 -24 -16 -12z"/>
+    <path d="M1080 30 c-8 -10 -21 -2 -13 10 l13 11 13 -11 c8 -12 -5 -20 -13 -10z"/>
+    <path d="M620 120 c-6 -8 -16 -1 -10 7 l10 9 10 -9 c6 -8 -4 -15 -10 -7z" fill="#f4f4f1"/>
+    <path d="M300 125 l6 -14 6 14 14 6 -14 6 -6 14 -6 -14 -14 -6z" fill="#f4f4f1" stroke="none"/>
+    <path d="M900 118 l5 -11 5 11 11 5 -11 5 -5 11 -5 -11 -11 -5z" fill="#f4f4f1" stroke="none"/>
+   </g></svg>
   </div>
  </section>
 
@@ -439,7 +441,7 @@ document.getElementById('ss').innerHTML=socials.map(s=>s.href
  ?`<a class="chip" href="${esc(s.href)}" target="_blank" rel="noopener"><b>${esc(s.n)}</b><span>${esc(s.v)}</span><span class="go">${bi({en:'Open',zh:'打开'})}</span></a>`
  :`<div class="chip"><b>${esc(s.n)}</b><span>${esc(s.v)}</span><button class="cp" type="button" data-c="${esc(s.v)}" aria-label="Copy ${esc(s.n)} ID">${bi({en:'Copy',zh:'复制'})}</button></div>`).join('');
 
-const stats=[{en:'Gaming',zh:'打游戏',v:99},{en:'Anime',zh:'看动漫',v:88},{en:'Skin collecting',zh:'收集皮肤',v:100},{en:'Cat love',zh:'猫奴指数',v:100},{en:'Gacha luck',zh:'抽卡运气',v:20},{en:'Bedtime',zh:'睡觉时间',t:{en:'Around 1–2 AM',zh:'凌晨1–2点左右'}}];
+const stats=[{en:'Gaming',zh:'打游戏',v:99},{en:'Anime',zh:'看动漫',v:88},{en:'Skin collecting',zh:'收集皮肤',v:100},{en:'Cat love',zh:'猫奴指数',v:100},{en:'Gacha luck',zh:'抽卡运气',v:20}];
 document.getElementById('bars').innerHTML=stats.map(x=>x.t?`<div class="st txt"><span>${bi(x)}</span><strong>${bi(x.t)}</strong></div>`:`<div class="st${x.v>=100?' max':''}"><span>${bi(x)}</span><div class="bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${x.v}" aria-label="${esc(x.en)}"><i data-v="${x.v}"></i></div><em>${x.v>=100?'MAX':x.v}</em></div>`).join('');
 const fill=()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.v+'%');
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fill();io.disconnect()}},{threshold:.3});
