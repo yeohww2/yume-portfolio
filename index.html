@@ -296,9 +296,7 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
      <div class="burst2" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
      <svg class="mini" viewBox="40 -76 340 450" aria-hidden="true"><use href="#baku-body"/></svg>
      <div class="plate">
-      <div class="lv" id="lv">Lv.25</div>
       <div class="nm">YUME <small>西西</small></div>
-      <div class="cls"><span class="en">Class: Skin collector</span><span class="zh">职业：皮肤收藏家</span></div>
      </div>
     </div>
     <div class="sheet">
@@ -315,11 +313,6 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
      <div class="stats">
       <h3><span class="en">Stats</span><span class="zh">能力值</span></h3>
       <div id="bars"></div>
-     </div>
-     <div class="move">
-      <h3><span class="en">Special move</span><span class="zh">必杀技</span></h3>
-      <p><span class="en">Gacha all in</span><span class="zh">抽卡全押</span></p>
-      <small><span class="en">Weakness: limited-time skins</span><span class="zh">弱点：限定皮肤</span></small>
      </div>
     </div>
    </div>
@@ -429,8 +422,7 @@ document.getElementById('bars').innerHTML=stats.map(x=>`<div class="st${x.v>=100
 const fill=()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.v+'%');
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fill();io.disconnect()}},{threshold:.3});
 io.observe(document.getElementById('bars'));
-const bd=new Date(2001,1,22),now=new Date();let age=now.getFullYear()-bd.getFullYear();
-if(now<new Date(now.getFullYear(),1,22))age--;document.getElementById('lv').textContent='Lv.'+age;
+
 
 /* reuse the splash monster in the about panel */
 const b=document.getElementById('baku').querySelector(':scope > g').cloneNode(true);
