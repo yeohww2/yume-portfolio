@@ -156,7 +156,7 @@ nav a.l[aria-current=page]{background:var(--paper);color:var(--ink);transform:sk
 .snav button:hover{background:var(--paper);color:var(--ink)}
 .snav span{font:15px/1 var(--d);min-width:3em;text-align:center}
 .skys li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);padding:6px 10px 6px 6px}
-.skys li i{font:16px/1 var(--d);font-style:normal;background:var(--paper);color:var(--ink);min-width:34px;text-align:center;padding:6px 4px}
+.skys li i{font:16px/1 var(--d);font-style:normal;background:var(--paper);color:var(--ink);min-width:42px;text-align:center;padding:6px 4px}
 .skys li span{font-weight:700;line-height:1.25}.skys small{display:block;font-weight:400;font-size:13px;color:var(--grey)}
 .skys li.now{background:var(--paper);color:var(--ink)}.skys li.now i{background:var(--ink);color:var(--paper)}.skys li.now small{color:#555}
 @media(max-width:380px){.skys ol{grid-template-columns:1fr}}
@@ -230,10 +230,12 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
 
 @media(max-width:700px){
  nav{padding:8px 14px}
- .links{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);border-top:3px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
- .links a.l{text-align:center;padding:12px 4px;font-size:14px}
- body{padding-bottom:72px}
- .splash{min-height:calc(100svh - 62px - 72px)}
+ .logo{display:none}
+ nav{gap:0}
+ .links{display:flex;flex:1;justify-content:space-between;margin-right:4px}
+ .links a.l{padding:9px 7px;font-size:14px}
+ .lang{margin-left:4px;padding-left:6px}
+ .splash{min-height:calc(100svh - 62px)}
  .page{padding:22px 14px}
  .chap{font-size:30px;margin-bottom:14px}
  .next{display:none}
@@ -375,7 +377,7 @@ const games=[
  {pics:['sky'],en:'Sky: Children of the Light',zh:'光遇（国际服）',name:'西西',copy:'西西',alt:'Yume',lab:{en:'Name',zh:'名字'},
   seasonPics:{/* e.g. 8:'sky_pearl' */},
   since:{en:'11 Feb 2025',zh:'2025年2月11日'},
-stamp:{en:'Main game',zh:'本命'},
+
   sky:[{n:1,zh:'彩染季',en:'Radiance',d:'2025.01'},{n:2,zh:'青鸟季',en:'the Blue Bird',d:'2025.04'},{n:3,zh:'双星季：暮星篇',en:'the Two Embers, Part 1',d:'2025.07'},
    {n:4,zh:'迁徙季',en:'Migration',d:'2025.10'},{n:5,zh:'织光季',en:'Lightmending',d:'2026.01'},{n:6,zh:'狂欢季',en:'Carnival',d:'2026.04'},
    {n:7,zh:'致梵高',en:'Dear Van Gogh',d:'2026.07',bare:1},{n:8,zh:'珍珠季',en:'Pearl',d:'2026.10',now:1}]},
@@ -406,6 +408,7 @@ const chunk=(a,n)=>a.reduce((r,x,i)=>(i%n?r[r.length-1].push(x):r.push([x]),r),[
 let gi=0;
 const showGame=i=>{gi=(i+games.length)%games.length;const g=games[gi];
  document.querySelectorAll('.pk').forEach(p=>p.setAttribute('aria-pressed',+p.dataset.i===gi));
+ const L=g.sky||(g.seasons?g.seasons.map((n,k,arr)=>({n,code:'S'+n,bare:1,en:'Season '+n,zh:'第'+n+'赛季',now:k===arr.length-1})):null);
  gg.innerHTML=`<article class="p spread">
   <div class="gal">
    ${g.stamp?`<div class="stamp">${bi(g.stamp)}</div>`:''}
@@ -416,8 +419,7 @@ const showGame=i=>{gi=(i+games.length)%games.length;const g=games[gi];
    <div class="who2"><b>${bi({en:'In-game name',zh:'游戏名'})}</b>${g.alt?`<span class="en"><div class="id"><code>${esc(g.alt)}</code><button class="cp" type="button" data-c="${esc(g.alt)}" aria-label="Copy ${esc(g.en)} name">${bi({en:'Copy',zh:'复制'})}</button></div></span><span class="zh"><div class="id"><code>${esc(g.name)}</code><button class="cp" type="button" data-c="${esc(g.name)}" aria-label="Copy ${esc(g.en)} name">${bi({en:'Copy',zh:'复制'})}</button></div></span>`:`<div class="id"><code>${esc(g.name)}</code>${g.copy===g.name?`<button class="cp" type="button" data-c="${esc(g.copy)}" aria-label="Copy ${esc(g.en)} name">${bi({en:'Copy',zh:'复制'})}</button>`:''}</div>`}</div>
    ${g.copy!==g.name?`<div class="who2"><b>${bi(g.lab)}</b><div class="id"><code>${esc(g.copy)}</code><button class="cp" type="button" data-c="${esc(g.copy)}" aria-label="Copy ${esc(g.en)} ${esc(g.lab.en)}">${bi({en:'Copy',zh:'复制'})}</button></div></div>`:''}
    ${g.since?`<div class="who2"><b>${bi({en:'Started playing',zh:'入坑时间'})}</b><span class="since">${bi(g.since)}</span></div>`:''}
-   ${g.sky?`<div class="skys"><b>${bi({en:'Seasons played',zh:'玩过的季节'})}</b><div class="spages" tabindex="0" aria-label="Seasons">${chunk(g.sky,6).map(pg=>`<ol>${pg.map(x=>{const inner=`<i>${x.n}</i><span>${bi({en:x.bare?x.en:'Season of '+x.en,zh:x.zh})}<small>${x.d}${x.now?bi({en:' · now',zh:' · 当前'}):''}</small></span>`;return `<li${x.now?' class="now"':''}>${g.seasonPics&&g.seasonPics[x.n]?`<button type="button" class="sb sk" data-s="${x.n}" aria-pressed="false" aria-label="Show season ${x.n} picture">${inner}<b class="cam" aria-hidden="true"></b></button>`:inner}</li>`}).join('')}</ol>`).join('')}</div>${g.sky.length>6?`<div class="snav"><button type="button" data-p="-1" aria-label="Previous seasons">‹</button><span>1/${Math.ceil(g.sky.length/6)}</span><button type="button" data-p="1" aria-label="More seasons">›</button></div>`:''}</div>`:''}
-   ${g.seasons?`<div class="seas"><b>${bi({en:'Seasons played',zh:'玩过的赛季'})}</b>${g.seasons.map(x=>g.seasonPics&&g.seasonPics[x]?`<button type="button" class="sb" data-s="${x}" aria-pressed="${x===g.defaultSeason}" aria-label="Show season ${x} picture">S${x}<i aria-hidden="true"></i></button>`:`<span>S${x}</span>`).join('')}</div>`:''}
+   ${L?`<div class="skys"><b>${bi(g.sky?{en:'Seasons played',zh:'玩过的季节'}:{en:'Seasons played',zh:'玩过的赛季'})}</b><div class="spages" tabindex="0" aria-label="Seasons">${chunk(L,6).map(pg=>`<ol>${pg.map(x=>{const inner=`<i>${x.code||x.n}</i><span>${bi({en:x.bare?x.en:'Season of '+x.en,zh:x.zh})}${x.d||x.now?`<small>${x.d||''}${x.now?bi({en:' · now',zh:' · 当前'}):''}</small>`:''}</span>`;return `<li${x.now?' class="now"':''}>${g.seasonPics&&g.seasonPics[x.n]?`<button type="button" class="sb sk" data-s="${x.n}" aria-pressed="${x.n===g.defaultSeason}" aria-label="Show season ${x.n} picture">${inner}<b class="cam" aria-hidden="true"></b></button>`:inner}</li>`}).join('')}</ol>`).join('')}</div>${L.length>6?`<div class="snav"><button type="button" data-p="-1" aria-label="Previous seasons">‹</button><span>1/${Math.ceil(L.length/6)}</span><button type="button" data-p="1" aria-label="More seasons">›</button></div>`:''}</div>`:''}
   </div></article>`;
  wireGal(gg.querySelector('.gal'));
  const sp=gg.querySelector('.spages'),sn=gg.querySelector('.snav');
