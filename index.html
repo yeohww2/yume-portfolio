@@ -27,11 +27,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
  padding:10px max(4vw,14px);background:var(--ink);border-bottom:3px solid var(--line)}
 .logo{font:24px/1 var(--d);margin-right:auto;text-decoration:none;letter-spacing:1px}
-nav a.l{text-decoration:none;padding:10px 12px;font-weight:700}
-nav a.l:hover{background:var(--paper);color:var(--ink)}
-.lang{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden}
-.lang button{border:0;background:none;padding:8px 14px;min-height:40px;font-weight:700}
-.lang button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+nav a.l{text-decoration:none;padding:9px 14px;font-weight:700;color:var(--grey);display:inline-block;transition:color .15s}
+nav a.l:hover{color:var(--paper)}
+.lang{display:flex;align-items:center;border-left:1px solid #444;margin-left:10px;padding-left:10px}
+.lang span{color:#555}
+.lang button{border:0;background:none;padding:8px 6px;min-height:40px;font-weight:700;color:var(--grey)}
+.lang button:hover{color:var(--paper)}
+.lang button[aria-pressed=true]{color:var(--paper)}
 
 /* splash */
 .splash{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;border-bottom:4px solid var(--line)}
@@ -50,7 +52,7 @@ nav a.l:hover{background:var(--paper);color:var(--ink)}
 /* pages */
 .view{display:none}.view.on{display:block;animation:wipe .45s cubic-bezier(.3,.9,.2,1) both}.splash.view.on{display:grid}
 @keyframes wipe{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
-nav a.l[aria-current=page]{background:var(--paper);color:var(--ink)}
+nav a.l[aria-current=page]{background:var(--paper);color:var(--ink);transform:skew(-14deg)}
 .page:not(:has(.view.on)){display:none}
 .next{display:flex;justify-content:flex-end;margin-top:22px}
 .next a{font:18px/1 var(--d);text-decoration:none;background:var(--paper);color:var(--ink);padding:14px 18px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--paper),5px 5px 0 3px var(--ink);transform:rotate(-1.5deg)}
@@ -241,8 +243,7 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
  <a class="l" href="#social"><span class="en">Socials</span><span class="zh">社交</span></a>
  </div>
  <div class="lang" role="group" aria-label="Language">
-  <button type="button" data-set="en" aria-pressed="true">EN</button>
-  <button type="button" data-set="zh" aria-pressed="false">中文</button>
+  <button type="button" data-set="en" aria-pressed="true" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-set="zh" aria-pressed="false" aria-label="中文">中</button>
  </div>
 </nav>
 
