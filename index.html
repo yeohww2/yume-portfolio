@@ -1,204 +1,476 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yume's Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yume 夢</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cute-creepy manga volume about one girl who collects game skins
+   IDEA: the site is a manga chapter: splash page, panels, speech bubbles, SFX lettering
+   PICTURE: an original stitched bunny monster with a bow bursting out of speed lines
+   COLOUR and TYPE: pure ink black, paper white, halftone grey; Dela Gothic One + Zen Kaku Gothic New
+   LAYOUT: full-bleed splash, then an uneven panel grid with white gutters, ending on a "to be continued" */
+:root{color-scheme:dark;--ink:#000;--paper:#f4f4f1;--grey:#8d8d8d;--line:#f4f4f1;
+ --d:'Dela Gothic One','Noto Sans CJK JP',Impact,sans-serif;--b:'Zen Kaku Gothic New','Noto Sans CJK JP',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--b);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px dashed var(--paper);outline-offset:3px}
+.dots{background-image:radial-gradient(circle,var(--paper) 1.1px,transparent 1.7px);background-size:7px 7px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+ padding:10px max(4vw,14px);background:var(--ink);border-bottom:3px solid var(--line)}
+.logo{font:24px/1 var(--d);margin-right:auto;text-decoration:none;letter-spacing:1px}
+nav a.l{text-decoration:none;padding:10px 12px;font-weight:700}
+nav a.l:hover{background:var(--paper);color:var(--ink)}
+.lang{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 14px;min-height:40px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+
+/* splash */
+.splash{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;border-bottom:4px solid var(--line)}
+.burst{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--paper) 0deg .55deg,transparent .55deg 4.2deg);
+ -webkit-mask:radial-gradient(circle at 50% 50%,transparent 17%,#000 52%);mask:radial-gradient(circle at 50% 50%,transparent 17%,#000 52%);opacity:.9}
+.halo{position:absolute;width:62vmin;height:62vmin;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,transparent 70%);opacity:.18}
+.baku{position:relative;width:min(500px,74vw);z-index:2;translate:clamp(0px,9vw,140px) -4%}
+.name{position:absolute;z-index:3;left:max(4vw,14px);bottom:clamp(20px,5vh,56px);font:clamp(60px,12vw,170px)/.82 var(--d);
+ color:var(--paper);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink),9px 9px 0 var(--paper);transform:rotate(-6deg);transform-origin:left bottom}
+.name small{-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--ink);display:block;font-size:.32em;line-height:1.2;margin-top:.1em;letter-spacing:.06em}
+.kanji{position:absolute;z-index:3;right:max(4vw,14px);top:clamp(20px,6vh,60px);writing-mode:vertical-rl;font:clamp(56px,10vw,130px)/1 var(--d);
+ color:var(--ink);background:var(--paper);padding:14px 8px;border:4px solid var(--ink);box-shadow:0 0 0 3px var(--paper)}
+.tag{position:absolute;z-index:3;right:max(4vw,14px);bottom:clamp(24px,6vh,64px);max-width:15em;background:var(--paper);color:var(--ink);
+ padding:12px 16px;border-radius:50% 46% 48% 52%/60% 55% 50% 45%;font-weight:700;text-align:center;border:3px solid var(--ink);box-shadow:0 0 0 3px var(--paper)}
+
+/* pages */
+.view{display:none}.view.on{display:block;animation:wipe .45s cubic-bezier(.3,.9,.2,1) both}.splash.view.on{display:grid}
+@keyframes wipe{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+nav a.l[aria-current=page]{background:var(--paper);color:var(--ink)}
+.page:not(:has(.view.on)){display:none}
+.next{display:flex;justify-content:flex-end;margin-top:22px}
+.next a{font:18px/1 var(--d);text-decoration:none;background:var(--paper);color:var(--ink);padding:14px 18px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--paper),5px 5px 0 3px var(--ink);transform:rotate(-1.5deg)}
+.next a:hover{transform:rotate(0) translate(-2px,-2px)}
+/* panels */
+.page{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,14px)}
+.chap{font:clamp(32px,5vw,52px)/1.05 var(--d);margin:0 0 18px;text-wrap:balance}
+.chap span{display:inline-block;background:var(--paper);color:var(--ink);padding:2px 14px;transform:skew(-8deg)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.p{position:relative;border:4px solid var(--line);background:var(--ink);overflow:hidden}
+
+/* about: character profile */
+.prof{grid-column:span 6;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}
+.card{position:relative;border-right:4px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;overflow:hidden}
+.card .burst2{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 42%,var(--paper) 0deg .5deg,transparent .5deg 6deg);
+ -webkit-mask:radial-gradient(circle at 50% 42%,transparent 22%,#000 60%);mask:radial-gradient(circle at 50% 42%,transparent 22%,#000 60%);opacity:.35}
+.card .dots{position:absolute;inset:0;opacity:.18}
+.mini{position:absolute;left:50%;top:44%;width:min(320px,82%);translate:-50% -50%}
+.plate{position:relative;background:var(--paper);color:var(--ink);padding:14px 18px 16px;border-top:4px solid var(--ink);box-shadow:0 -4px 0 var(--paper)}
+.plate .nm{font:clamp(40px,6vw,64px)/.9 var(--d);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.plate .nm small{font-size:.42em}
+.plate .lv{position:absolute;right:14px;top:-22px;background:var(--ink);color:var(--paper);font:20px/1 var(--d);padding:10px 14px;border:3px solid var(--paper);transform:rotate(6deg)}
+.plate .cls{font-weight:700;margin-top:6px}
+.sheet{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:22px}
+.bub{position:relative;background:var(--paper);color:var(--ink);border-radius:30px;padding:16px 22px;border:3px solid var(--ink);box-shadow:0 0 0 3px var(--paper);font-size:17px}
+.bub:before{content:"";position:absolute;left:-20px;top:28px;border:12px solid transparent;border-right:20px solid var(--paper)}
+.bub p{margin:0}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:3px solid var(--line)}
+.info div{padding:10px 14px;border:1px solid #3a3a3a}
+.info b{display:block;font:13px/1.3 var(--b);font-weight:700;color:var(--grey)}
+.info span{font-weight:700}
+.stats h3,.move h3{margin:0 0 10px;font:22px/1.1 var(--d);font-weight:400}
+.st{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr) 3.2em;align-items:center;gap:12px;margin-bottom:10px;font-weight:700}
+.bar{height:22px;border:3px solid var(--line);position:relative;overflow:hidden;transform:skew(-14deg)}
+.bar i{position:absolute;inset:0;right:auto;width:0;background:var(--paper);transition:width 1.1s cubic-bezier(.2,.9,.2,1)}
+.bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),var(--ink) calc(10% - 3px) 10%)}
+.st em{font:16px/1 var(--d);font-style:normal;text-align:right}
+.st.max em{background:var(--paper);color:var(--ink);padding:4px 2px;text-align:center;transform:rotate(-6deg)}
+.move{border:3px dashed var(--line);padding:14px 16px}
+.move p{margin:0;font:clamp(22px,3vw,30px)/1.15 var(--d)}
+.move small{display:block;margin-top:6px;color:var(--grey);font:14px/1.4 var(--b)}
+
+/* games */
+.game{display:flex;flex-direction:column}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.pk{position:relative;padding:0;border:4px solid #444;background:#111;text-align:left;overflow:hidden;transition:transform .2s,border-color .2s}
+.pk img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;filter:grayscale(1) brightness(.55);transition:filter .2s}
+.pk span{position:absolute;left:0;bottom:0;right:0;padding:8px 12px;font:clamp(15px,2vw,22px)/1.1 var(--d);background:linear-gradient(transparent,#000 70%)}
+.pk:hover img{filter:grayscale(.3) brightness(.8)}
+.pk[aria-pressed=true]{border-color:var(--paper);transform:rotate(-1.2deg) translateY(-3px)}
+.pk[aria-pressed=true] img{filter:none}
+.pk[aria-pressed=true] span{background:var(--paper);color:var(--ink)}
+.spread{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-height:460px;animation:wipe .45s cubic-bezier(.3,.9,.2,1) both}
+.spread .gal{display:flex;flex-direction:column;justify-content:center;border-right:4px solid var(--line);background:#0d0d0d}
+.spread .track{align-items:center}
+.spread .track img{aspect-ratio:auto;width:100%;height:clamp(200px,52vw,540px);max-height:72vh;max-width:none;object-fit:contain;object-position:center!important}
+.side{padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:16px}
+.gnum{position:absolute;top:12px;right:12px;z-index:2;font:15px/1 var(--d);background:var(--ink);color:var(--paper);border:2px solid var(--paper);padding:7px 10px}
+@media(max-width:860px){.spread{grid-template-columns:1fr;min-height:0}.spread .gal{border-right:0;border-bottom:4px solid var(--line)}}
+@media(max-width:480px){.pick{gap:8px}.pk span{font-size:13px;padding:6px 8px}.pk img{aspect-ratio:4/3}}
+.gal{position:relative;background:#111}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:left center;scroll-snap-align:start;display:block}
+.gnav{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;z-index:2}
+.gnav button{width:44px;height:44px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:20px/1 var(--d)}
+.gnav span{background:var(--ink);color:var(--paper);font:14px/1 var(--d);padding:8px 10px;border:2px solid var(--paper)}
+
+.nums{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--line)}
+.nums div{padding:8px 10px;border-right:2px solid #3a3a3a}.nums div:last-child{border:0}
+.nums em{display:block;font:clamp(22px,3vw,30px)/1 var(--d);font-style:normal}
+.nums small{font-size:13px;color:var(--grey);font-weight:700}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px;border-top:3px solid var(--line);background:var(--ink);scrollbar-width:thin}
+.thumbs button{flex:0 0 auto;padding:0;border:2px solid #444;background:none;width:76px;height:52px;opacity:.6}
+.thumbs button[aria-current=true]{border-color:var(--paper);opacity:1;outline:2px solid var(--paper);outline-offset:-5px}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.side h3{margin:0;font:clamp(30px,3.6vw,44px)/1.02 var(--d);font-weight:400;text-wrap:balance}
+.side h3 small{display:block;font:700 15px/1.4 var(--b);color:var(--grey);margin-top:8px}
+.who2{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.who2 b{font-size:13px;color:var(--grey)}
+.since{font:18px/1.2 var(--d)}
+.skys{width:100%}.skys>b{display:block;font-size:13px;color:var(--grey);margin-bottom:8px}
+.spages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}.spages::-webkit-scrollbar{display:none}
+.skys ol{flex:0 0 100%;scroll-snap-align:start;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(64px,auto));gap:6px;align-content:start}
+.snav{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px}
+.snav button{width:40px;height:40px;border:2px solid var(--line);background:none;font:20px/1 var(--d)}
+.snav button:hover{background:var(--paper);color:var(--ink)}
+.snav span{font:15px/1 var(--d);min-width:3em;text-align:center}
+.skys li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);padding:6px 10px 6px 6px}
+.skys li i{font:16px/1 var(--d);font-style:normal;background:var(--paper);color:var(--ink);min-width:34px;text-align:center;padding:6px 4px}
+.skys li span{font-weight:700;line-height:1.25}.skys small{display:block;font-weight:400;font-size:13px;color:var(--grey)}
+.skys li.now{background:var(--paper);color:var(--ink)}.skys li.now i{background:var(--ink);color:var(--paper)}.skys li.now small{color:#555}
+@media(max-width:380px){.skys ol{grid-template-columns:1fr}}
+.seas{width:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seas>b{font-size:13px;color:var(--grey);margin-right:4px}
+.seas>span{font:15px/1 var(--d);border:2px solid var(--line);padding:6px 8px}
+.sb{position:relative;font:15px/1 var(--d);border:2px solid var(--paper);background:var(--ink);color:var(--paper);padding:6px 20px 6px 8px;min-height:36px}
+.sb:not(.sk)[aria-pressed=true]{transform:rotate(-4deg)}
+.sb.sk{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;position:relative;padding:6px 18px 6px 6px}
+.skys li:has(.sk){padding:0}
+.sb.sk[aria-pressed=true]{background:var(--paper);color:var(--ink)}.sb.sk[aria-pressed=true] i{background:var(--ink);color:var(--paper)}.sb.sk[aria-pressed=true] small{color:#555}
+.sb.sk:focus-visible{outline:3px dashed var(--paper);outline-offset:2px}
+.cam{position:absolute;right:6px;top:6px;width:9px;height:7px;border:1.5px solid currentColor;border-radius:2px;background:none}
+.sb:not(.sk) i{position:absolute;right:5px;top:5px;width:9px;height:7px;border:1.5px solid currentColor;border-radius:2px}
+.sb:not(.sk) i:before{content:"";position:absolute;left:2px;top:1px;width:3px;height:3px;border-radius:50%;background:currentColor}
+.sb:hover,.sb[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.scap{position:absolute;top:12px;right:12px;z-index:2;font:20px/1 var(--d);background:var(--paper);color:var(--ink);padding:8px 12px;border:3px solid var(--ink);transform:rotate(4deg)}
+.ttl{width:100%;margin:0;font-weight:700}.ttl b{color:var(--grey);font-size:13px;margin-right:6px}
+.cap{border-top:4px solid var(--line);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.cap h3{margin:0;font:20px/1.15 var(--d);font-weight:400;flex:1 1 12em}
+.cap h3 small{display:block;font:13px/1.4 var(--b);color:var(--grey);margin-top:2px}
+.id{display:flex;align-items:center;gap:0;border:2px solid var(--line)}
+.id code{font:700 15px/1 var(--b);padding:10px 12px;white-space:nowrap}
+.cp{border:0;border-left:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;padding:10px 14px;min-height:40px}
+.cp:hover{background:#fff}
+.note{width:100%;margin:0;font-size:14px;color:var(--grey)}
+.stamp{position:absolute;top:12px;left:12px;z-index:2;background:var(--paper);color:var(--ink);font:15px/1 var(--d);padding:7px 10px;transform:rotate(-4deg);border:2px solid var(--ink)}
+
+/* socials */
+.soc{grid-column:span 6;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}
+.soc .card{min-height:440px}
+.soc .card .mini{top:46%}
+.soc .plate .nm{font-size:clamp(30px,4vw,44px)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:clamp(14px,2.5vw,24px);align-content:center}
+.chip{display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:3px solid var(--line);padding:16px;min-height:130px;text-decoration:none;position:relative}
+.chip b{font:clamp(24px,3vw,32px)/1 var(--d);font-weight:400}
+.chip>span:not(.go){color:var(--grey);font-weight:700;font-size:17px}
+.chip .act{display:flex}
+.chip .cp,.go{align-self:flex-start;font:700 15px/1 var(--b);background:var(--paper);color:var(--ink);padding:12px 16px;border:0;min-height:44px;display:inline-flex;align-items:center}
+a.chip:hover{background:var(--paper);color:var(--ink)}
+a.chip:hover>span:not(.go){color:var(--ink)}
+a.chip:hover .go{background:var(--ink);color:var(--paper)}
+.chip:first-child{grid-column:span 2;background:var(--paper);color:var(--ink)}
+.chip:first-child>span:not(.go){color:#555}
+.chip:first-child .go{background:var(--ink);color:var(--paper)}
+@media(max-width:700px){.soc{grid-template-columns:1fr}.soc .card{min-height:360px;border-right:0;border-bottom:4px solid var(--line)}}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}.chip:first-child{grid-column:auto}}
+.end{text-align:center;padding:60px 16px 70px;border-top:4px solid var(--line);position:relative;overflow:hidden}
+.end .dots{position:absolute;inset:0;opacity:.18}
+.end p{position:relative;margin:0;font:clamp(36px,7vw,80px)/1 var(--d);transform:rotate(-3deg)}
+.end small{position:relative;display:block;margin-top:14px;color:var(--grey)}
+
+/* SFX popup */
+.sfx{position:fixed;z-index:50;pointer-events:none;font:clamp(28px,5vw,44px)/1 var(--d);color:var(--ink);background:var(--paper);padding:14px 22px;
+ clip-path:polygon(50% 0,61% 18%,82% 6%,78% 30%,100% 34%,84% 52%,98% 72%,74% 70%,70% 96%,52% 78%,32% 100%,30% 74%,4% 82%,16% 58%,0 40%,22% 32%,14% 8%,38% 18%);
+ padding:34px 46px;transform:translate(-50%,-50%) scale(.3) rotate(-10deg);opacity:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.sfx.on{transform:translate(-50%,-50%) scale(1) rotate(-6deg);opacity:1}
+
+/* intro slam */
+.burst{animation:spin 1.1s cubic-bezier(.2,.8,.2,1) both}
+.baku{animation:slam .7s .25s cubic-bezier(.2,1.5,.4,1) both}
+.name{animation:pop .5s .65s cubic-bezier(.2,1.6,.4,1) both}
+.splash{animation:shake .35s .55s both}
+@keyframes spin{from{transform:rotate(-25deg) scale(1.4);opacity:0}}
+@keyframes slam{from{transform:scale(2.4) rotate(8deg);opacity:0}}
+@keyframes pop{from{transform:rotate(-6deg) scale(.2);opacity:0}}
+@keyframes shake{20%{transform:translate(-6px,4px)}40%{transform:translate(5px,-5px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-2px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+[data-lang=en] .zh,[data-lang=zh] .en{display:none}
+
+@media(max-width:700px){
+ nav{padding:8px 14px}
+ .links{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);border-top:3px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .links a.l{text-align:center;padding:12px 4px;font-size:14px}
+ body{padding-bottom:72px}
+ .splash{min-height:calc(100svh - 62px - 72px)}
+ .page{padding:22px 14px}
+ .chap{font-size:30px;margin-bottom:14px}
+ .next{display:none}
+}
+@media(max-width:600px){
+ .baku{translate:0 -14%;width:86vw}
+ .name{font-size:84px}
+ .prof{grid-template-columns:1fr}.card{border-right:0;border-bottom:4px solid var(--line);min-height:500px}.mini{top:40%;width:min(280px,74%)}
+ .bub:before{display:none}.st{grid-template-columns:6.5em minmax(0,1fr) 2.8em;gap:8px;font-size:14px}.kanji{font-size:44px;padding:10px 6px}.tag{left:max(4vw,14px);right:auto;bottom:auto;top:clamp(20px,6vh,60px);max-width:11em;font-size:14px}
+ .name{-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink),6px 6px 0 var(--paper)}
+ nav a.l{padding:10px 8px;font-size:14px}.logo{font-size:20px}}
+</style>
 </head>
-<body>
+<body data-lang="en">
 
-<!-- Falling Hearts Animation -->
-<div class="falling-hearts">
-    <div class="heart">❤️</div>
-    <div class="heart">❤️</div>
-    <div class="heart">❤️</div>
-    <div class="heart">❤️</div>
-</div>
+<nav>
+ <a class="logo" href="#home">夢 YUME</a>
+ <div class="links">
+ <a class="l" href="#home"><span class="en">Home</span><span class="zh">首页</span></a>
+ <a class="l" href="#about"><span class="en">About</span><span class="zh">关于我</span></a>
+ <a class="l" href="#games"><span class="en">Games</span><span class="zh">游戏</span></a>
+ <a class="l" href="#social"><span class="en">Socials</span><span class="zh">社交</span></a>
+ </div>
+ <div class="lang" role="group" aria-label="Language">
+  <button type="button" data-set="en" aria-pressed="true">EN</button>
+  <button type="button" data-set="zh" aria-pressed="false">中文</button>
+ </div>
+</nav>
 
-<!-- Bubbles -->
-<div class="bubbles">
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-    <div class="bubble"></div>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="shared">
+   <pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#f4f4f1"/></pattern>
+   <g id="heart"><path d="M0 9 C-14 -2 -9 -14 0 -7 C9 -14 14 -2 0 9Z"/></g>
+</defs></svg>
+<section class="splash view" id="home">
+ <div class="burst" aria-hidden="true"></div>
+ <div class="halo" aria-hidden="true"></div>
+ <svg class="baku" id="baku" viewBox="0 -80 400 480" role="img" aria-label="A stitched bunny monster with heart eyes, a bow and a toothy grin">
+  <g stroke="#f4f4f1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M138 116 C118 40 110 -52 146 -62 C184 -70 186 20 180 108Z" fill="#000"/>
+   <path d="M148 96 C136 40 134 -24 148 -40 C162 -30 164 30 162 92" fill="none" stroke-width="3"/>
+   <path d="M136 -20 l14 4 M134 0 l16 4 M136 20 l16 3" stroke-width="3"/>
+   <path d="M228 108 C232 30 246 -34 282 -44 C316 -52 340 -22 356 12 C364 28 344 36 332 20 C316 -2 298 -8 290 10 C278 36 272 82 266 116Z" fill="#000"/>
+   <path d="M246 92 C250 36 262 -14 284 -26 C304 -30 322 -14 334 6" fill="none" stroke-width="3" stroke-dasharray="7 6"/>
+   <path d="M90 300 C86 330 110 352 138 342" fill="#000"/>
+   <path d="M310 300 C314 330 290 352 262 342" fill="#000"/>
+   <ellipse cx="200" cy="210" rx="128" ry="118" fill="#000"/>
+   <g fill="#f4f4f1" stroke="#000" stroke-width="3"><path d="M252 102 L214 78 L218 122Z"/><path d="M252 102 L290 82 L284 124Z"/><circle cx="252" cy="102" r="9"/></g>
+   <path d="M90 250 C100 310 150 336 200 336 C250 336 300 310 310 250 C280 296 240 312 200 312 C160 312 120 296 90 250Z" fill="url(#ht)" stroke="none" opacity=".7"/>
+   <path d="M150 112 L168 104 M158 98 L162 118 M240 104 L262 112 M246 98 L252 120" stroke-width="3"/>
+   <path d="M232 120 C250 132 262 128 276 140" fill="none" stroke-width="3" stroke-dasharray="7 6"/>
+   <use href="#heart" transform="translate(200 238) scale(.9)" fill="#f4f4f1" stroke="none"/>
+   <path d="M118 238 Q200 300 282 238 Q264 270 236 286 L230 274 L222 290 L212 276 L204 292 L196 276 L186 292 L178 276 L168 288 L162 274 L156 284 Q132 268 118 238Z" fill="#f4f4f1" stroke="#000" stroke-width="3"/>
+   <path d="M118 238 Q200 300 282 238" fill="none"/>
+   <circle cx="148" cy="190" r="38" fill="#f4f4f1"/><circle cx="252" cy="190" r="38" fill="#f4f4f1"/>
+   <g id="pupils" stroke="none" fill="#000">
+    <use href="#heart" transform="translate(148 190) scale(1.5)"/>
+    <use href="#heart" transform="translate(252 190) scale(1.5)"/>
+   </g>
+   <path d="M104 160 C120 146 142 144 160 150 M296 160 C280 146 258 144 240 150" fill="none" stroke-width="4"/>
+   <g stroke="#000" stroke-width="2.5" fill="#f4f4f1"><use href="#heart" transform="translate(320 118) rotate(18) scale(1.3)"/><use href="#heart" transform="translate(74 150) rotate(-20) scale(1)"/></g>
+   <path d="M170 356 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10" fill="none" stroke-width="4"/>
+  </g>
+ </svg>
+ <div class="kanji" aria-hidden="true">西西</div>
+ <div class="tag"><span class="en">Gamer, anime watcher, in-game skin collector</span><span class="zh">玩游戏、看动漫、收集游戏皮肤</span></div>
+ <h1 class="name">YUME<small class="en">Chapter 1: Hi, it's me</small><small class="zh">第一话：嗨，是我</small></h1>
+</section>
 
-<!-- Sparkles -->
-<div class="sparkles" id="sparkles-container"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-    <div class="sparkle"></div>
-</div>
+<main class="page">
+ <section class="view" id="about">
+  <h2 class="chap"><span class="en">About me</span><span class="zh">关于我</span></h2>
+  <div class="grid">
+   <div class="p prof">
+    <div class="card">
+     <div class="burst2" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
+     <svg class="mini" viewBox="40 -76 340 450" aria-hidden="true"><use href="#baku-body"/></svg>
+     <div class="plate">
+      <div class="lv" id="lv">Lv.25</div>
+      <div class="nm">YUME <small>西西</small></div>
+      <div class="cls"><span class="en">Class: Skin collector</span><span class="zh">职业：皮肤收藏家</span></div>
+     </div>
+    </div>
+    <div class="sheet">
+     <div class="bub">
+      <p class="en">Hi! I'm <b>Yume</b>, or <b>西西</b>. I play way too many mobile games and I can't say no to a limited-time skin. Add me and let's play.</p>
+      <p class="zh">嗨！我是<b>西西</b>（Yume）。手游玩太多，看到限定皮肤就忍不住。加我一起玩吧！</p>
+     </div>
+     <div class="info">
+      <div><b class="en">Birthday</b><b class="zh">生日</b><span>22 / 02</span></div>
+      <div><b class="en">Zodiac</b><b class="zh">星座</b><span class="en">Pisces</span><span class="zh">双鱼座</span></div>
+      <div><b class="en">Main game</b><b class="zh">本命游戏</b><span class="en">Honor of Kings, Sky</span><span class="zh">王者荣耀、光遇</span></div>
+      <div><b class="en">Likes</b><b class="zh">喜欢</b><span class="en">Gaming, anime</span><span class="zh">玩游戏、看动漫</span></div>
+     </div>
+     <div class="stats">
+      <h3><span class="en">Stats</span><span class="zh">能力值</span></h3>
+      <div id="bars"></div>
+     </div>
+     <div class="move">
+      <h3><span class="en">Special move</span><span class="zh">必杀技</span></h3>
+      <p><span class="en">Gacha all in</span><span class="zh">抽卡全押</span></p>
+      <small><span class="en">Weakness: limited-time skins</span><span class="zh">弱点：限定皮肤</span></small>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
 
-<div class="background"></div>
+ <section class="view" id="games">
+  <h2 class="chap"><span class="en">My games</span><span class="zh">我的游戏</span></h2>
+  <div class="pick" id="pick" role="group" aria-label="Choose a game"></div>
+  <div id="gg"></div>
+ </section>
 
-<!-- Icon Button for Navbar Toggle -->
-<button class="nav-toggle-btn" onclick="toggleNavbar()">
-    <span class="material-icons">menu</span>
-</button>
-
-<!-- Navigation Bar -->
-<header id="navbar">
-    <h1>Welcome to Yume's Portfolio</h1>
-    <nav>
-        <a href="#about">About Me</a>
-        <a href="#social">Social Links</a>
-        <a href="#games">Games</a>
-        <a href="#music">Music</a>
-    </nav>
-</header>
-
-<main>
-    <!-- About Me Section -->
-    <section id="about" class="section cute-about">
-        <h2>About Me</h2>
-        <div class="about-container">
-            <!-- English Section -->
-            <div class="about-content">
-                <p>Hi! I'm <b>Yume</b>. This portfolio showcases the games I love to play and the social media platforms I use. :)</p>
-                <!-- Add space -->
-                <br>
-                <ul>
-                    <li>🎂 <b>Birthday：</b> 22/02/2001</li>
-                    <li>🌟 <b>Zodiac：</b> Pisces </li>
-                    <li>🐾 <b>Hobbies：</b> Gaming, watching anime </li>
-                    <li>✨ <b>Fact：</b> I love collecting in-game skins!</li>
-                </ul>
-            </div>
-            <!-- Add space -->
-            <br>
-            <!-- Mandarin Section -->
-            <div class="about-content">
-                <p>嗨！我是<b>西西</b>。这个作品集展示了我喜欢玩的游戏以及我使用的社交媒体平台。:)</p>
-                <br>
-                <ul>
-                    <li>🎂 <b>生日：</b> 22/02/2001</li>
-                    <li>🌟 <b>星座：</b> 双鱼座 </li>
-                    <li>🐾 <b>兴趣爱好：</b> 玩游戏、看动漫 </li>
-                    <li>✨ <b>事实：</b> 我喜欢收集游戏中的皮肤！</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Links Section -->
-    <section id="social" class="section">
-        <h2>Social Links</h2>
-        <div class="links">
-            <a href="https://instagram.com/yeohww2" class="btn" target="_blank">Instagram: yeohww2</a>
-            <a href="#social" class="btn">WeChat: yeohww2</a>
-            <a href="line://ti/p/~viviany2303" class="btn">Line: viviany2303</a>
-            <a href="discord://discordapp.com/users/Yuhue#7712" class="btn">Discord: Yuhue#7712</a>
-            <a href="https://steamcommunity.com/profiles/76561198399704170/" class="btn" target="_blank">Steam:yeohww2</a>
-        </div>
-    </section>
-
-    <!-- Game Section -->
-    <section id="games" class="section">
-        <h2>My Mobile Games</h2>
-
-        <div class="game-card" onclick="openModal('game1')">
-            <h3>王者 Honor of Kings (国际服)</h3>
-            <p>Username: <span>心碎西西</span></p>
-        </div>
-
-        <div class="game-card" onclick="openModal('game2')">
-            <h3>蛋仔派对 Eggy Party (国际服)</h3>
-            <p>Username: <span>西茜</span></p>
-        </div>
-
-        <div class="game-card" onclick="openModal('game3')">
-            <h3>光遇 Sky: Children of the Light (国际服)</h3>
-            <p>Username: <span>西茜/Yume</span></p>
-        </div>
-
-        <div class="game-card" onclick="openModal('game4')">
-            <h3>姜饼人之塔 Cookie Run: Tower of Adventures</h3>
-            <p>Username: <span>你的西西</span></p>
-        </div>
-
-        <div class="game-card" onclick="openModal('game5')">
-            <h3>姜饼人王国 Cookie Run: Kingdom</h3>
-            <p>Username: <span>西茜</span></p>
-        </div>
-
-        <!-- Modal for Game 1 -->
-        <div id="game1" class="game-modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('game1')">&times;</span>
-                <h3>王者 Honor of Kings (国际服)</h3>
-                <img src="gameimages/honorofkings.jpg" alt="Honor of Kings" />
-                <p>心碎西西</p>
-            </div>
-        </div>
-
-        <!-- Modal for Game 2 -->
-        <div id="game2" class="game-modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('game2')">&times;</span>
-                <h3>蛋仔派对 Eggy Party (国际服)</h3>
-                <img src="gameimages/eggyparty.jpg" alt="Eggy Party" />
-                <p>0760510992</p>
-            </div>
-        </div>
-
-        <!-- Modal for Game 3 -->
-        <div id="game3" class="game-modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('game3')">&times;</span>
-                <h3>光遇 Sky: Children of the Light (国际服)</h3>
-                <img src="gameimages/sky.jpg" alt="Sky: Children of the Light" />
-                <p>名字/Name: 西茜/Yume</p>
-                <p>入坑时间/Join Date: 11/02/2025<p>
-                <p>备注/Notes: 一起玩可以加好友~ /Feel free to add me as a friend~ </p>
-            </div>
-        </div>
-
-        <!-- Modal for Game 4 -->
-        <div id="game4" class="game-modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('game4')">&times;</span>
-                <h3>姜饼人之塔 Cookie Run: Tower of Adventures</h3>
-                <img src="gameimages/adventures.jpg" alt="Cookie Run: Tower of Adventures" />
-                <p>SKPFJ4296</p>
-            </div>
-        </div>
-
-        <!-- Modal for Game 5 -->
-        <div id="game5" class="game-modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal('game5')">&times;</span>
-                <h3>姜饼人王国 Cookie Run: Kingdom</h3>
-                <img src="gameimages/kingdom.jpg" alt="Cookie Run: Kingdom" />
-                <p>WRTCV9477</p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Music Section -->
-    <section id="music" class="section">
-        <h2>🎵 My Music Collection 🎶</h2>
-        <div class="music-category">
-            <div class="music-card">
-                <a href="music/tuyu/tuyu.html">
-                    <h3>Tuyu</h3>
-                </a>
-            </div>
-            <div class="music-card">
-                <a href="music/mafumafu/mafumafu.html">
-                    <h3>Mafumafu</h3>
-                </a>
-            </div>
-            <!-- Add more artists -->
-        </div>
-    </section>
-
+ <section class="view" id="social">
+  <h2 class="chap"><span class="en">Find me</span><span class="zh">找到我</span></h2>
+  <div class="grid"><div class="p soc">
+   <div class="card"><div class="burst2" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
+    <svg class="mini" viewBox="40 -76 340 450" aria-hidden="true"><use href="#baku-body"/></svg>
+    <div class="plate"><div class="nm">YUME <small>西西</small></div><div class="cls"><span class="en">DMs open, say hi</span><span class="zh">欢迎私信打招呼</span></div></div>
+   </div>
+   <div class="tiles" id="ss"></div>
+  </div></div>
+ </section>
 </main>
 
-<script src="script.js"></script>
+
+<div class="sfx" id="sfx" aria-hidden="true"></div>
+<div class="sr" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+
+<script>
+{
+const IMG={hok:"images/hok_s16.jpg",hok_s12:"images/hok_s12.jpg",hok_s9:"images/hok_s9.jpg",hok_s8:"images/hok_s8.jpg",eggy:"images/eggyparty.jpg",sky:"images/sky.jpg"};
+/* to add more pictures later, put more names in pics */
+const games=[
+ {pics:['hok'],en:'Honor of Kings',zh:'王者荣耀（国际服）',name:'心碎西西',copy:'心碎西西',lab:{en:'Name',zh:'名字'},
+  seasons:[8,9,11,12,14,15,16],seasonPics:{8:'hok_s8',9:'hok_s9',12:'hok_s12',16:'hok'},defaultSeason:16},
+ {pics:['sky'],en:'Sky: Children of the Light',zh:'光遇（国际服）',name:'西西',copy:'西西',alt:'Yume',lab:{en:'Name',zh:'名字'},
+  seasonPics:{/* e.g. 8:'sky_pearl' */},
+  since:{en:'11 Feb 2025',zh:'2025年2月11日'},
+stamp:{en:'Main game',zh:'本命'},
+  sky:[{n:1,zh:'彩染季',en:'Radiance',d:'2025.01'},{n:2,zh:'青鸟季',en:'the Blue Bird',d:'2025.04'},{n:3,zh:'双星季：暮星篇',en:'the Two Embers, Part 1',d:'2025.07'},
+   {n:4,zh:'迁徙季',en:'Migration',d:'2025.10'},{n:5,zh:'织光季',en:'Lightmending',d:'2026.01'},{n:6,zh:'狂欢季',en:'Carnival',d:'2026.04'},
+   {n:7,zh:'致梵高',en:'Dear Van Gogh',d:'2026.07',bare:1},{n:8,zh:'珍珠季',en:'Pearl',d:'2026.10',now:1}]},
+ {pics:['eggy'],en:'Eggy Party',zh:'蛋仔派对（国际服）',name:'西茜',copy:'0760510992',lab:{en:'ID',zh:'ID'}}
+];
+const socials=[
+ {n:'Instagram',v:'iamyume2',href:'https://instagram.com/iamyume2'},
+ {n:'Steam',v:'yeohww2',href:'https://steamcommunity.com/profiles/76561198399704170/'},
+ {n:'Discord',v:'Yuhue#7712'},{n:'WeChat',v:'yeohww2'},{n:'Line',v:'viviany2303'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi=(o)=>`<span class="en">${esc(o.en)}</span><span class="zh">${esc(o.zh)}</span>`;
+const pos=[ 'center 60%','28% center','30% center'];
+document.getElementById('pick').innerHTML=games.map((g,i)=>`<button class="pk" type="button" data-i="${i}" aria-pressed="false"><img src="${IMG[g.pics[0]]}" alt=""><span>${bi(g)}</span></button>`).join('');
+const gg=document.getElementById('gg');
+const wireGal=gl=>{const tr=gl.querySelector('.track'),c=gl.querySelector('.gnav span'),n=tr.children.length;if(!c)return;
+ const th=[...gl.querySelectorAll('.thumbs button')];
+ const cur=()=>tr.clientWidth?Math.round(tr.scrollLeft/tr.clientWidth):0,to=k=>tr.scrollTo({left:k*tr.clientWidth,behavior:'smooth'}),go=d=>to((cur()+d+n)%n);
+ gl.querySelectorAll('.gnav button').forEach(bt=>bt.addEventListener('click',()=>go(+bt.dataset.d)));
+ th.forEach(b=>b.addEventListener('click',()=>to(+b.dataset.t)));
+ tr.addEventListener('scroll',()=>{const k=cur();c.textContent=(k+1)+'/'+n;th.forEach((b,j)=>b.setAttribute('aria-current',j===k));
+  const a=th[k];if(a){const row=a.parentElement;row.scrollTo({left:a.offsetLeft-row.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}},{passive:true});
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}})};
+const galInner=(g,list,cap)=>`${cap?`<div class="scap">${esc(cap)}</div>`:''}<div class="track" tabindex="0" aria-label="${esc(g.en)} pictures">${list.map((p,j)=>`<img src="${IMG[p]}" alt="${esc(g.en)} ${esc(cap||'screenshot')} ${j+1}">`).join('')}</div>
+   ${list.length>1?`<div class="gnav"><button type="button" data-d="-1" aria-label="Previous picture">‹</button><span>1/${list.length}</span><button type="button" data-d="1" aria-label="Next picture">›</button></div>
+   <div class="thumbs">${list.map((p,j)=>`<button type="button" data-t="${j}" aria-label="Picture ${j+1}" aria-current="${j===0}"><img src="${IMG[p]}" alt=""></button>`).join('')}</div>`:''}`;
+const chunk=(a,n)=>a.reduce((r,x,i)=>(i%n?r[r.length-1].push(x):r.push([x]),r),[]);
+let gi=0;
+const showGame=i=>{gi=(i+games.length)%games.length;const g=games[gi];
+ document.querySelectorAll('.pk').forEach(p=>p.setAttribute('aria-pressed',+p.dataset.i===gi));
+ gg.innerHTML=`<article class="p spread">
+  <div class="gal">
+   ${g.stamp?`<div class="stamp">${bi(g.stamp)}</div>`:''}
+   ${galInner(g,g.pics,g.defaultSeason?'S'+g.defaultSeason:'')}
+  </div>
+  <div class="side">
+   <h3>${esc(g.en)}<small>${esc(g.zh)}</small></h3>
+   <div class="who2"><b>${bi({en:'In-game name',zh:'游戏名'})}</b>${g.alt?`<span class="en"><div class="id"><code>${esc(g.alt)}</code><button class="cp" type="button" data-c="${esc(g.alt)}" aria-label="Copy ${esc(g.en)} name">${bi({en:'Copy',zh:'复制'})}</button></div></span><span class="zh"><div class="id"><code>${esc(g.name)}</code><button class="cp" type="button" data-c="${esc(g.name)}" aria-label="Copy ${esc(g.en)} name">${bi({en:'Copy',zh:'复制'})}</button></div></span>`:`<div class="id"><code>${esc(g.name)}</code>${g.copy===g.name?`<button class="cp" type="button" data-c="${esc(g.copy)}" aria-label="Copy ${esc(g.en)} name">${bi({en:'Copy',zh:'复制'})}</button>`:''}</div>`}</div>
+   ${g.copy!==g.name?`<div class="who2"><b>${bi(g.lab)}</b><div class="id"><code>${esc(g.copy)}</code><button class="cp" type="button" data-c="${esc(g.copy)}" aria-label="Copy ${esc(g.en)} ${esc(g.lab.en)}">${bi({en:'Copy',zh:'复制'})}</button></div></div>`:''}
+   ${g.since?`<div class="who2"><b>${bi({en:'Started playing',zh:'入坑时间'})}</b><span class="since">${bi(g.since)}</span></div>`:''}
+   ${g.sky?`<div class="skys"><b>${bi({en:'Seasons played',zh:'玩过的季节'})}</b><div class="spages" tabindex="0" aria-label="Seasons">${chunk(g.sky,6).map(pg=>`<ol>${pg.map(x=>{const inner=`<i>${x.n}</i><span>${bi({en:x.bare?x.en:'Season of '+x.en,zh:x.zh})}<small>${x.d}${x.now?bi({en:' · now',zh:' · 当前'}):''}</small></span>`;return `<li${x.now?' class="now"':''}>${g.seasonPics&&g.seasonPics[x.n]?`<button type="button" class="sb sk" data-s="${x.n}" aria-pressed="false" aria-label="Show season ${x.n} picture">${inner}<b class="cam" aria-hidden="true"></b></button>`:inner}</li>`}).join('')}</ol>`).join('')}</div>${g.sky.length>6?`<div class="snav"><button type="button" data-p="-1" aria-label="Previous seasons">‹</button><span>1/${Math.ceil(g.sky.length/6)}</span><button type="button" data-p="1" aria-label="More seasons">›</button></div>`:''}</div>`:''}
+   ${g.seasons?`<div class="seas"><b>${bi({en:'Seasons played',zh:'玩过的赛季'})}</b>${g.seasons.map(x=>g.seasonPics&&g.seasonPics[x]?`<button type="button" class="sb" data-s="${x}" aria-pressed="${x===g.defaultSeason}" aria-label="Show season ${x} picture">S${x}<i aria-hidden="true"></i></button>`:`<span>S${x}</span>`).join('')}</div>`:''}
+  </div></article>`;
+ wireGal(gg.querySelector('.gal'));
+ const sp=gg.querySelector('.spages'),sn=gg.querySelector('.snav');
+ if(sp&&sn){const n=sp.children.length,cur=()=>sp.clientWidth?Math.round(sp.scrollLeft/sp.clientWidth):0,lab=sn.querySelector('span'),
+  btn=[...sn.querySelectorAll('button')],upd=()=>{const k=cur();lab.textContent=(k+1)+'/'+n;btn[0].style.visibility=k?'visible':'hidden';btn[1].style.visibility=k<n-1?'visible':'hidden'};
+  btn.forEach(b=>b.addEventListener('click',()=>sp.scrollTo({left:Math.max(0,Math.min(n-1,cur()+ +b.dataset.p))*sp.clientWidth,behavior:'smooth'})));
+  sp.addEventListener('scroll',upd,{passive:true});upd();
+  const spro=new ResizeObserver(upd);spro.observe(sp)}
+ gg.querySelectorAll('.sb').forEach(b=>b.addEventListener('click',()=>{
+  let k=+b.dataset.s;if(b.getAttribute('aria-pressed')==='true'&&k!==g.defaultSeason)k=g.defaultSeason||0;
+  const gl=gg.querySelector('.gal'),st=gl.querySelector('.stamp'),pre=g.sky?(document.body.dataset.lang==='zh'?'第':'Season '):'S';
+  gg.querySelectorAll('.sb').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===k));
+  gl.innerHTML=(st?st.outerHTML:'')+(k?galInner(g,[g.seasonPics[k]],pre+k+(g.sky&&document.body.dataset.lang==='zh'?'季':'')):galInner(g,g.pics));
+  wireGal(gl);gl.animate&&gl.animate([{opacity:0,transform:'scale(1.03)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
+  if(innerWidth<860)gl.scrollIntoView({behavior:'smooth',block:'start'})}));
+ try{localStorage.setItem('yume-game',gi)}catch(e){}};
+document.querySelectorAll('.pk').forEach(p=>p.addEventListener('click',()=>showGame(+p.dataset.i)));
+let sg=0;try{sg=+localStorage.getItem('yume-game')||0}catch(e){}
+showGame(sg);
+document.getElementById('ss').innerHTML=socials.map(s=>s.href
+ ?`<a class="chip" href="${esc(s.href)}" target="_blank" rel="noopener"><b>${esc(s.n)}</b><span>${esc(s.v)}</span><span class="go">${bi({en:'Open',zh:'打开'})}</span></a>`
+ :`<div class="chip"><b>${esc(s.n)}</b><span>${esc(s.v)}</span><button class="cp" type="button" data-c="${esc(s.v)}" aria-label="Copy ${esc(s.n)} ID">${bi({en:'Copy',zh:'复制'})}</button></div>`).join('');
+
+const stats=[{en:'Gaming',zh:'打游戏',v:99},{en:'Anime',zh:'看动漫',v:88},{en:'Skin collecting',zh:'收集皮肤',v:100},{en:'Sleep schedule',zh:'作息正常',v:12}];
+document.getElementById('bars').innerHTML=stats.map(x=>`<div class="st${x.v>=100?' max':''}"><span>${bi(x)}</span><div class="bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${x.v}" aria-label="${esc(x.en)}"><i data-v="${x.v}"></i></div><em>${x.v>=100?'MAX':x.v}</em></div>`).join('');
+const fill=()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.v+'%');
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fill();io.disconnect()}},{threshold:.3});
+io.observe(document.getElementById('bars'));
+const bd=new Date(2001,1,22),now=new Date();let age=now.getFullYear()-bd.getFullYear();
+if(now<new Date(now.getFullYear(),1,22))age--;document.getElementById('lv').textContent='Lv.'+age;
+
+/* reuse the splash monster in the about panel */
+const b=document.getElementById('baku').querySelector(':scope > g').cloneNode(true);
+b.removeAttribute('id');b.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+const sym=document.createElementNS('http://www.w3.org/2000/svg','g');sym.id='baku-body';sym.appendChild(b);
+document.getElementById('shared').appendChild(sym);
+
+/* language */
+const setLang=l=>{document.body.dataset.lang=l;document.documentElement.lang=l==='zh'?'zh':'en';
+ document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===l));try{localStorage.setItem('yume-lang',l)}catch(e){}};
+document.querySelectorAll('.lang button').forEach(x=>x.addEventListener('click',()=>setLang(x.dataset.set)));
+try{const s=localStorage.getItem('yume-lang');if(s)setLang(s)}catch(e){}
+
+/* copy with a manga SFX burst */
+const sfx=document.getElementById('sfx'),live=document.getElementById('live');let t;
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest('.cp');if(!btn)return;
+ const zh=document.body.dataset.lang==='zh';let ok=true;
+ try{await navigator.clipboard.writeText(btn.dataset.c)}catch(err){ok=false}
+ sfx.textContent=ok?(zh?'复制了！':'COPIED!'):(zh?'请手动复制':'Copy it by hand');
+ live.textContent=ok?(zh?'已复制 ':'Copied ')+btn.dataset.c:'';
+ sfx.style.left=e.clientX+'px';sfx.style.top=e.clientY+'px';
+ sfx.classList.add('on');clearTimeout(t);t=setTimeout(()=>sfx.classList.remove('on'),900);
+});
+
+/* one page at a time */
+const views=[...document.querySelectorAll('.view')];
+const route=()=>{const id=(location.hash||'#home').slice(1),v=views.find(x=>x.id===id)||views[0];
+ views.forEach(x=>x.classList.toggle('on',x===v));
+ document.querySelectorAll('nav a.l').forEach(a=>{if(a.getAttribute('href')==='#'+v.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);if(v.id==='about')setTimeout(fill,250)};
+window.addEventListener('hashchange',route);route();
+
+/* heart eyes follow the pointer */
+const eyes=[...document.querySelectorAll('#pupils use')],base=[[148,190],[252,190]],svg=document.getElementById('baku');
+window.addEventListener('pointermove',e=>{
+ const r=svg.getBoundingClientRect();if(!r.width)return;const sx=400/r.width;
+ eyes.forEach((u,i)=>{const [cx,cy]=base[i],px=(e.clientX-r.left)*sx,py=(e.clientY-r.top)*sx-80,
+  a=Math.atan2(py-cy,px-cx),d=Math.min(14,Math.hypot(px-cx,py-cy)/12);
+  u.setAttribute('transform',`translate(${(cx+Math.cos(a)*d).toFixed(1)} ${(cy+Math.sin(a)*d).toFixed(1)}) scale(1.5)`)});
+},{passive:true});
+}
+</script>
 </body>
 </html>
-
