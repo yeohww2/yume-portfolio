@@ -238,7 +238,6 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
  <a class="logo" href="#home">夢 YUME</a>
  <div class="links">
  <a class="l" href="#home"><span class="en">Home</span><span class="zh">首页</span></a>
- <a class="l" href="#about"><span class="en">About</span><span class="zh">关于我</span></a>
  <a class="l" href="#games"><span class="en">Games</span><span class="zh">游戏</span></a>
  <a class="l" href="#social"><span class="en">Socials</span><span class="zh">社交</span></a>
  </div>
@@ -287,7 +286,7 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
 </section>
 
 <main class="page">
- <section class="view" id="about">
+ <section class="view" id="about" data-with="home">
   <h2 class="chap"><span class="en">About me</span><span class="zh">关于我</span></h2>
   <div class="grid">
    <div class="p prof">
@@ -457,10 +456,10 @@ document.addEventListener('click',async e=>{
 
 /* one page at a time */
 const views=[...document.querySelectorAll('.view')];
-const route=()=>{const id=(location.hash||'#home').slice(1),v=views.find(x=>x.id===id)||views[0];
- views.forEach(x=>x.classList.toggle('on',x===v));
+const route=()=>{let id=(location.hash||'#home').slice(1);if(id==='about')id='home';const v=views.find(x=>x.id===id&&!x.dataset.with)||views[0];
+ views.forEach(x=>x.classList.toggle('on',x===v||x.dataset.with===v.id));
  document.querySelectorAll('nav a.l').forEach(a=>{if(a.getAttribute('href')==='#'+v.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- window.scrollTo(0,0);if(v.id==='about')setTimeout(fill,250)};
+ window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 
 /* heart eyes follow the pointer */
