@@ -37,27 +37,21 @@ nav a.l:hover{color:var(--paper)}
 .lang button[aria-pressed=true]{color:var(--paper)}
 
 /* splash */
-.splash{position:relative;min-height:calc(100svh - 64px);overflow:hidden;border-bottom:4px solid var(--line);padding:clamp(18px,3vw,40px) max(4vw,14px)}
-.hero{position:relative;z-index:2;max-width:1240px;margin:0 auto;min-height:calc(100svh - 64px - 2*clamp(18px,3vw,40px));display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(18px,3vw,44px);align-items:center}
-.hl{position:relative;display:flex;flex-direction:column;align-items:center}
-.plate2{align-self:flex-start;display:flex;align-items:center;gap:12px;background:var(--paper);color:var(--ink);font-weight:700;padding:8px 14px 8px 8px;margin-top:22px;border:3px solid var(--ink);box-shadow:0 0 0 3px var(--paper)}
-.lv2{font:18px/1 var(--d);background:var(--ink);color:var(--paper);padding:8px 10px}
-.hr{background:var(--ink);gap:16px}
+.splash{position:relative;min-height:calc(100svh - 64px);display:grid;place-items:center;overflow:hidden;border-bottom:4px solid var(--line)}
 .burst{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--paper) 0deg .55deg,transparent .55deg 4.2deg);
  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 17%,#000 52%);mask:radial-gradient(circle at 50% 50%,transparent 17%,#000 52%);opacity:.9}
-@media(min-width:861px){.burst{background:repeating-conic-gradient(from 0deg at 30% 50%,var(--paper) 0deg .55deg,transparent .55deg 4.2deg);-webkit-mask:radial-gradient(circle at 30% 50%,transparent 14%,#000 44%);mask:radial-gradient(circle at 30% 50%,transparent 14%,#000 44%)}.halo{left:24%}}
-.halo{position:absolute;left:50%;top:50%;translate:-50% -50%;width:62vmin;height:62vmin;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,transparent 70%);opacity:.18}
-.baku{position:relative;width:min(420px,88%);z-index:2}
-.name{position:relative;z-index:3;align-self:flex-start;margin:0;font:clamp(56px,8vw,118px)/.9 var(--d);
+.halo{position:absolute;width:62vmin;height:62vmin;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,transparent 70%);opacity:.18}
+.baku{position:relative;width:min(500px,74vw);z-index:2;translate:clamp(0px,9vw,140px) -4%}
+.name{position:absolute;z-index:3;left:max(4vw,14px);bottom:clamp(20px,5vh,56px);font:clamp(60px,12vw,170px)/.82 var(--d);
  color:var(--paper);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink),9px 9px 0 var(--paper);transform:rotate(-6deg);transform-origin:left bottom}
 .name small{-webkit-text-stroke:0;text-shadow:3px 3px 0 var(--ink);display:block;font-size:.32em;line-height:1.2;margin-top:.1em;letter-spacing:.06em}
-.kanji{position:absolute;z-index:3;left:0;top:0;writing-mode:vertical-rl;font:900 clamp(34px,4.4vw,64px)/1 var(--d);
+.kanji{position:absolute;z-index:3;right:max(4vw,14px);top:clamp(20px,6vh,60px);writing-mode:vertical-rl;font:900 clamp(56px,10vw,130px)/1 var(--d);
  color:var(--ink);background:var(--paper);padding:14px 8px;border:4px solid var(--ink);box-shadow:0 0 0 3px var(--paper)}
 .tag{position:absolute;z-index:3;right:max(4vw,14px);bottom:clamp(24px,6vh,64px);max-width:15em;background:var(--paper);color:var(--ink);
  padding:12px 16px;border-radius:50% 46% 48% 52%/60% 55% 50% 45%;font-weight:700;text-align:center;border:3px solid var(--ink);box-shadow:0 0 0 3px var(--paper)}
 
 /* pages */
-.view{display:none}.view.on{display:block;animation:wipe .45s cubic-bezier(.3,.9,.2,1) both}.splash.view.on{display:block}
+.view{display:none}.view.on{display:block;animation:wipe .45s cubic-bezier(.3,.9,.2,1) both}.splash.view.on{display:grid}
 @keyframes wipe{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
 nav a.l[aria-current=page]{background:var(--paper);color:var(--ink);transform:skew(-14deg)}
 .page:not(:has(.view.on)){display:none}
@@ -225,17 +219,16 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
  .links{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);border-top:3px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
  .links a.l{text-align:center;padding:12px 4px;font-size:14px}
  body{padding-bottom:72px}
- .splash{min-height:0}
+ .splash{min-height:calc(100svh - 62px - 72px)}
  .page{padding:22px 14px}
  .chap{font-size:30px;margin-bottom:14px}
  .next{display:none}
 }
- @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}}
 @media(max-width:600px){
- .baku{width:min(300px,78vw)}
- .name{font-size:72px;margin-top:4px}
+ .baku{translate:0 -14%;width:86vw}
+ .name{font-size:84px}
  .prof{grid-template-columns:1fr}.card{border-right:0;border-bottom:4px solid var(--line);min-height:500px}.mini{top:40%;width:min(280px,74%)}
- .bub:before{display:none}.st{grid-template-columns:6.5em minmax(0,1fr) 2.8em;gap:8px;font-size:14px}.kanji{font-size:44px;padding:10px 6px}
+ .bub:before{display:none}.st{grid-template-columns:6.5em minmax(0,1fr) 2.8em;gap:8px;font-size:14px}.kanji{font-size:44px;padding:10px 6px}.tag{left:max(4vw,14px);right:auto;bottom:auto;top:clamp(20px,6vh,60px);max-width:11em;font-size:14px}
  .name{-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink),6px 6px 0 var(--paper)}
  nav a.l{padding:10px 8px;font-size:14px}.logo{font-size:20px}}
 </style>
@@ -246,6 +239,7 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
  <a class="logo" href="#home">夢 YUME</a>
  <div class="links">
  <a class="l" href="#home"><span class="en">Home</span><span class="zh">首页</span></a>
+ <a class="l" href="#about"><span class="en">About</span><span class="zh">关于我</span></a>
  <a class="l" href="#games"><span class="en">Games</span><span class="zh">游戏</span></a>
  <a class="l" href="#social"><span class="en">Socials</span><span class="zh">社交</span></a>
  </div>
@@ -261,10 +255,7 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
 <section class="splash view" id="home">
  <div class="burst" aria-hidden="true"></div>
  <div class="halo" aria-hidden="true"></div>
- <div class="hero">
-  <div class="hl">
-   <div class="kanji" aria-hidden="true">西西</div>
-  <svg class="baku" id="baku" viewBox="0 -80 400 480" role="img" aria-label="A stitched bunny monster with heart eyes, a bow and a toothy grin">
+ <svg class="baku" id="baku" viewBox="0 -80 400 480" role="img" aria-label="A stitched bunny monster with heart eyes, a bow and a toothy grin">
   <g stroke="#f4f4f1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
    <path d="M138 116 C118 40 110 -52 146 -62 C184 -70 186 20 180 108Z" fill="#000"/>
    <path d="M148 96 C136 40 134 -24 148 -40 C162 -30 164 30 162 92" fill="none" stroke-width="3"/>
@@ -291,10 +282,26 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
    <path d="M170 356 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10" fill="none" stroke-width="4"/>
   </g>
  </svg>
-   <h1 class="name">YUME</h1>
-   <div class="plate2"><span class="lv2" id="lv">Lv.25</span><span class="en">Class: Skin collector</span><span class="zh">职业：皮肤收藏家</span></div>
-  </div>
-   <div class="p sheet hr">
+ <div class="kanji" aria-hidden="true">西西</div>
+ <div class="tag"><span class="en">Gamer, anime watcher, in-game skin collector</span><span class="zh">玩游戏、看动漫、收集游戏皮肤</span></div>
+ <h1 class="name">YUME</h1>
+</section>
+
+<main class="page">
+ <section class="view" id="about">
+  <h2 class="chap"><span class="en">About me</span><span class="zh">关于我</span></h2>
+  <div class="grid">
+   <div class="p prof">
+    <div class="card">
+     <div class="burst2" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
+     <svg class="mini" viewBox="40 -76 340 450" aria-hidden="true"><use href="#baku-body"/></svg>
+     <div class="plate">
+      <div class="lv" id="lv">Lv.25</div>
+      <div class="nm">YUME <small>西西</small></div>
+      <div class="cls"><span class="en">Class: Skin collector</span><span class="zh">职业：皮肤收藏家</span></div>
+     </div>
+    </div>
+    <div class="sheet">
      <div class="bub">
       <p class="en"><b>Yume</b> here. Mostly gaming.</p>
       <p class="zh">我是<b>西西</b>，日常打游戏。</p>
@@ -314,11 +321,10 @@ a.chip:hover .go{background:var(--ink);color:var(--paper)}
       <p><span class="en">Gacha all in</span><span class="zh">抽卡全押</span></p>
       <small><span class="en">Weakness: limited-time skins</span><span class="zh">弱点：限定皮肤</span></small>
      </div>
+    </div>
    </div>
- </div>
-</section>
-
-<main class="page">
+  </div>
+ </section>
 
  <section class="view" id="games">
   <h2 class="chap"><span class="en">My games</span><span class="zh">我的游戏</span></h2>
@@ -452,7 +458,7 @@ document.addEventListener('click',async e=>{
 
 /* one page at a time */
 const views=[...document.querySelectorAll('.view')];
-const route=()=>{let id=(location.hash||'#home').slice(1);if(id==='about')id='home';const v=views.find(x=>x.id===id&&!x.dataset.with)||views[0];
+const route=()=>{let id=(location.hash||'#home').slice(1);const v=views.find(x=>x.id===id&&!x.dataset.with)||views[0];
  views.forEach(x=>x.classList.toggle('on',x===v||x.dataset.with===v.id));
  document.querySelectorAll('nav a.l').forEach(a=>{if(a.getAttribute('href')==='#'+v.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0)};
